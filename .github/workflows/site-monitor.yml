@@ -1,0 +1,58 @@
+name: Site Monitor (every 3 days)
+
+on:
+  schedule:
+    # 매일 23:17 UTC(한국 08:17)에 깨어나고, 아래 gate 에서 3일에 한 번만 점검한다.
+    # cron 의 */3 은 월말에 간격이 어긋나므로 날짜 수로 계산한다.
+    - cron: '17 23 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: '실행 방식'
+        required: false
+        type: choice
+        default: 'full'
+        options:
+          - full
+          - public-only
+          - test-mail
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check schedule gate
+        id: gate
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] || [ $(( $(date -u +%s) / 86400 % 3 )) -eq 0 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "오늘은 점검일이 아닙니다."
+          fi
+
+      # GitHub 예약 실행은 기본 브랜치(main)의 워크플로우만 동작한다.
+      # 그래서 이 파일은 main 과 master 에 똑같이 두고, 점검 코드는 배포 브랜치(master)에서 가져온다.
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          ref: master
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: '22'
+
+      - name: Run site checks
+        if: steps.gate.outputs.run == 'true'
+        env:
+          CRON_KEY: ${{ secrets.CRON_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          MODE: ${{ github.event.inputs.mode }}
+        run: |
+          case "$MODE" in
+            public-only) node scripts/monitor.mjs --public-only ;;
+            test-mail) node scripts/monitor.mjs --test-mail ;;
+            *) node scripts/monitor.mjs ;;
+          esac
