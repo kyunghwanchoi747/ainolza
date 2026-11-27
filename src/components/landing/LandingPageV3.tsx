@@ -99,7 +99,7 @@ const TOOLS = [
     name: 'NotebookLM Web Importer',
     desc: '웹페이지를 NotebookLM으로 한 번에 가져오는 확장',
     href: 'https://chromewebstore.google.com/detail/NotebookLM%20Web%20Importer%20%28AI%20Nolza%29/pnnlnelknnpdljlkabehdmiapniffdlo?hl=ko&utm_source=ext_sidebar',
-    badge: '⭐ 5.0 · 3,000+ 사용자',
+    badge: '⭐ 5.0 · 5,000+ 사용자',
   },
   {
     tag: 'Chrome 확장',
@@ -288,9 +288,9 @@ export default function LandingPageV3({ courses, reviews }: { courses?: Course[]
           <div className={`socialSlide${currentSlide === 5 ? ' active' : ''}`}>
             <div className="slideStack" style={{ gap: 24, alignItems: 'center', textAlign: 'center' }}>
               <div className="stars-big" style={{ letterSpacing: '3.9px' }}>★ ★ ★ ★ ★</div>
-              <div className="bigNum">3,000<small>+</small></div>
+              <div className="bigNum">5,000<small>+</small></div>
               <div className="slideLabel" style={{ width: '100%', maxWidth: 540 }}>
-                <strong>NotebookLM Web Importer</strong> · ⭐ 5.0 평점 · 3,000명 이상 사용 중
+                <strong>NotebookLM Web Importer</strong> · ⭐ 5.0 평점 · 5,000명 이상 사용 중
               </div>
             </div>
           </div>

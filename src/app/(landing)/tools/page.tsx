@@ -52,7 +52,7 @@ const TOOLS = [
       'Google NotebookLM에 웹페이지를 한 번에 가져오는 Chrome 확장. 리서치 워크플로우를 빠르게 자동화.',
     url: 'https://chromewebstore.google.com/detail/notebooklm-web-importer-a/pnnlnelknnpdljlkabehdmiapniffdlo?hl=ko&utm_source=ext_sidebar',
     badge: 'Chrome 확장',
-    bonus: '⭐ 5.0 · 3,000+ 사용자',
+    bonus: '⭐ 5.0 · 5,000+ 사용자',
     cardBg: 'linear-gradient(180deg, #FFB8D9 0%, #FF98C2 100%)',
     illu: (
       <svg viewBox="0 0 120 120" fill="none" stroke="rgba(255,255,255,0.96)" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round">
