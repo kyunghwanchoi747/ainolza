@@ -46,23 +46,8 @@ export async function GET() {
       results.products = { ok: false, ms: Date.now() - t3, error: (e as Error).message }
     }
 
-    // 4. DB WRITE 테스트 (실제 update — adminMemo 갱신, 무해)
-    const t4 = Date.now()
-    try {
-      const orders = await payload.find({ collection: 'orders', limit: 1, depth: 0 })
-      if (orders.docs[0]) {
-        await payload.update({
-          collection: 'orders',
-          id: (orders.docs[0] as any).id,
-          data: { adminMemo: `health-check ${new Date().toISOString()}` },
-        })
-        results.dbWrite = { ok: true, ms: Date.now() - t4 }
-      } else {
-        results.dbWrite = { ok: true, ms: Date.now() - t4 }
-      }
-    } catch (e) {
-      results.dbWrite = { ok: false, ms: Date.now() - t4, error: (e as Error).message }
-    }
+    // 4. 쓰기 점검은 여기서 하지 않는다. 인증 없는 공개 주소라서, 과거처럼 실제 주문의
+    //    adminMemo 를 덮어쓰면 안 된다. 쓰기 경로는 /api/monitor/check (키 필요)에서 점검.
 
     // 5. 이메일 발송 가능 여부 (실제 발송은 안 함, adapter 존재만 확인)
     results.emailAdapter = {
