@@ -1,7 +1,10 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, FieldAccess } from 'payload'
 import { sendWelcomeEmail, sendUserSignupToAdmin } from '../lib/email-templates'
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'https://ainolza.kr'
+
+const adminOnlyField: FieldAccess = ({ req: { user } }) =>
+  (user as { role?: string } | null)?.role === 'admin'
 
 export const Users: CollectionConfig = {
   slug: 'users',
@@ -188,6 +191,9 @@ export const Users: CollectionConfig = {
       defaultValue: 'user',
       required: true,
       saveToJWT: true, // 미들웨어에서 role 체크하기 위해 JWT에 포함
+      // 관리자만 지정·변경 가능. 이게 없으면 가입이나 본인 정보 수정으로 스스로 admin 이 될 수 있다.
+      // 권한이 없으면 보낸 값은 무시되고 기본값(생성) 또는 기존값(수정)이 유지된다.
+      access: { create: adminOnlyField, update: adminOnlyField },
     },
     {
       name: 'mustResetPassword',
@@ -199,6 +205,8 @@ export const Users: CollectionConfig = {
       name: 'importedFrom',
       type: 'text',
       label: '이전 출처',
+      // 값이 있으면 가입 알림 메일을 건너뛰고, 점검용 값은 자동 삭제 대상이라 서버만 기록한다.
+      access: { create: adminOnlyField, update: adminOnlyField },
     },
     {
       name: 'googleId',
