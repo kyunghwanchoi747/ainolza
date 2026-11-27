@@ -32,8 +32,12 @@ jobs:
             echo "오늘은 점검일이 아닙니다."
           fi
 
+      # GitHub 예약 실행은 기본 브랜치(main)의 워크플로우만 동작한다.
+      # 그래서 이 파일은 main 과 master 에 똑같이 두고, 점검 코드는 배포 브랜치(master)에서 가져온다.
       - uses: actions/checkout@v4
         if: steps.gate.outputs.run == 'true'
+        with:
+          ref: master
 
       - uses: actions/setup-node@v4
         if: steps.gate.outputs.run == 'true'
