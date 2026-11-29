@@ -342,9 +342,10 @@ export default async function ProductDetailPage({
               style={{ paddingTop: '56.25%' }}
             >
               <iframe
-                src="https://player.vimeo.com/video/1210091658?badge=0&autopause=0&player_id=0&app_id=58479"
+                src="https://www.youtube.com/embed/nBRjdrqw-OQ?rel=0&playsinline=1"
                 frameBorder="0"
-                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowFullScreen
                 referrerPolicy="strict-origin-when-cross-origin"
                 title="AI놀자 강사 인사말"
                 className="absolute inset-0 w-full h-full"
