@@ -81,3 +81,8 @@ PROGRESS.md
 *.xlsx
 *.csv
 *.tsv
+
+# Hermes 서버 접속 정보 (비밀번호·키 경로 포함, 커밋 금지)
+ainolza-hermes.sshconfig
+서버접속정보.txt
+dev.db.bak-*
