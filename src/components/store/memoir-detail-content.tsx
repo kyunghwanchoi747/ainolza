@@ -221,7 +221,7 @@ export function MemoirDetailContent() {
           <ul className="taglineList">
             <li>자서전</li>
             <li>전자책</li>
-            <li>목소리 오디오북</li>
+            <li>오디오북</li>
             <li>영상 다큐멘터리</li>
           </ul>
           <div className="sealWrap"><span className="seal" aria-hidden="true">記</span><span className="sealLabel">기록</span></div>
@@ -285,7 +285,6 @@ export function MemoirDetailContent() {
           <p className="lead">처음엔 거절하셨습니다.</p>
           <p className="sub">제가 보기에는 너무나 많은 일을 해오셨고<br />너무나 자랑스러운 일이 많은 인생임에도<br />자신이 한 일이 없다며 겸손하셨고<br />자서전을 남길만큼 대단한 사람이 아니라며<br />자신을 낮추셨습니다.</p>
           <figure className="figure"><img src="/memoir/3.jpg" alt="회장님이 보내주신 편지" /></figure>
-          <p className="sub">지금은 창립자로서의 철학을 전달할<br />기업 회고록, 사사를 작업중에 있습니다.</p>
           <div className="rule"></div>
           <p className="beat">부모님께 여쭤보시면<br />아마 <span className="mark">손사래를 치실 겁니다.</span></p>
           <p className="lead">남길 만한 인생이 아니라고,<br />뭐 그런 걸 하냐고.</p>
@@ -351,21 +350,21 @@ export function MemoirDetailContent() {
           <p className="beat">남는 것은 네 가지입니다.</p>
           <dl className="pieces">
             <div className="piece"><dt>다큐멘터리</dt><dd>영상</dd></div>
-            <div className="piece"><dt>오디오북</dt><dd>목소리</dd></div>
+            <div className="piece"><dt>오디오북</dt><dd>듣는 자서전</dd></div>
             <div className="piece"><dt>종이책</dt><dd>정식 출간</dd></div>
             <div className="piece"><dt>전자책</dt><dd>디지털 원본 파일</dd></div>
           </dl>
-          <p className="lead">전부 포함입니다.<br />추가 비용은 없습니다.</p>
+          <p className="lead">구성은 전부 포함입니다.<br />계약한 금액 외 추가 비용은 없습니다.</p>
         </div>
       </section>
 
       <section className="scene scene--deep scene--breath">
         <div className="inner">
           <p className="kicker">오디오북</p>
-          <p className="beat">목소리가 남습니다.</p>
-          <p className="sub">부모님의 목소리로<br />부모님의 이야기를 읽어드립니다.</p>
+          <p className="beat">귀로 듣는 자서전.</p>
+          <p className="sub">원하시면 부모님의 목소리를 살려<br />부모님의 이야기를 읽어드립니다.</p>
           <div className="rule"></div>
-          <p className="lead">세월이 흐른 뒤에도<br />그 목소리는 그대로 남아 있습니다.</p>
+          <p className="lead">목소리 복원은 선택 사항이며<br />본인이 동의하신 경우에만 진행합니다.</p>
         </div>
       </section>
 
@@ -478,22 +477,22 @@ export function MemoirDetailContent() {
           <div className="tiers">
             <div className="tier tier--lead">
               <span className="tier-name">정 본</span>
-              <span className="tier-price">880만원</span>
+              <span className="tier-price">880만원부터</span>
               <ul>
                 <li>이야기 수집 4회</li>
                 <li>프리미엄 북커버 10권 + 일반 20권 · 전자책</li>
-                <li>목소리 오디오북</li>
+                <li>오디오북</li>
                 <li>다큐멘터리 30분</li>
                 <li>가족 인터뷰 — 자녀·손주 목소리 수록</li>
               </ul>
             </div>
             <div className="tier tier--sub">
               <span className="tier-name">기 본 형</span>
-              <span className="tier-price">550만원</span>
+              <span className="tier-price">550만원부터</span>
               <ul>
                 <li>이야기 수집 2회</li>
                 <li>프리미엄 북커버 4권 + 일반 6권 · 전자책</li>
-                <li>목소리 오디오북</li>
+                <li>오디오북</li>
                 <li>다큐멘터리 15분</li>
               </ul>
             </div>
@@ -504,8 +503,10 @@ export function MemoirDetailContent() {
             <div><b>220만원</b><span>네자녀</span></div>
             <div><b>176만원</b><span>다섯자녀</span></div>
           </div>
-          <p className="lead">전 과정 포함 · <span className="hl">추가 비용 없음</span></p>
-          <p className="sub">이것 추가 얼마, 저것 추가 얼마.<br />이런저런 핑계로 출고 시점에<br />처음 말씀드린 금액과 전혀 다른 금액을 제시하는 일은<br />하지 않습니다.</p>
+          <p className="note">나눔 금액은 정본 880만원 기준입니다.</p>
+          <p className="lead">최종 금액은 <span className="hl">상담 후 확정</span>합니다</p>
+          <p className="sub">인터뷰 방식, 분량, 거리와 일정에 따라 달라집니다.<br />계약 전에 금액과 범위를 문서로 드립니다.</p>
+          <p className="sub">이것 추가 얼마, 저것 추가 얼마.<br />이런저런 핑계로 출고 시점에<br />계약한 금액과 전혀 다른 금액을 제시하는 일은<br />하지 않습니다.</p>
         </div>
       </section>
 
@@ -523,7 +524,7 @@ export function MemoirDetailContent() {
           <p className="lead">혹시 부모님께서<br />원하지 않으시면 어떡하나요.</p>
           <div className="rule"></div>
           <p className="beat">이야기 수집을<br />시작하기 전이라면<br /><em>전액 돌려드립니다.</em></p>
-          <p className="sub">먼저 결제하시고,<br />천천히 말씀 나누셔도 됩니다.</p>
+          <p className="sub">상담으로 금액을 확정해 결제하신 뒤,<br />천천히 말씀 나누셔도 됩니다.</p>
           <p className="note">이후 단계는 진행된 부분만 정산하여 환급해 드립니다.</p>
         </div>
       </section>
