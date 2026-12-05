@@ -42,6 +42,21 @@ export function PrimaryButtonCard({ href, external, className = '', children }: 
 }
 
 /**
+ * Claude 연결 버튼 — 주황 배경 + 흰 글씨 + 앞에 별표. 항상 새 창.
+ * 크기·글꼴은 PrimaryButtonCard 와 같음. 이동 효과는 '움직임 줄이기' 설정 시 꺼짐.
+ */
+export function ClaudeButton({ href, className = '', children }: CommonProps) {
+  const cls = `block w-full py-5 rounded-2xl bg-[#D97757] text-white font-extrabold text-center text-lg md:text-xl tracking-tight cursor-pointer shadow-[0_4px_12px_rgba(217,119,87,0.35)] transition-[translate,background-color,box-shadow] duration-200 ease-out hover:bg-[#C6613F] hover:shadow-[0_8px_20px_rgba(217,119,87,0.45)] motion-safe:hover:-translate-y-px active:shadow-[0_4px_12px_rgba(217,119,87,0.35)] motion-safe:active:translate-y-0 focus-visible:outline-solid focus-visible:outline-[3px] focus-visible:outline-offset-2 focus-visible:outline-[rgba(217,119,87,0.5)] ${className}`.trim()
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
+      {/* U+FE0E: 휴대폰에서 이모지 그림으로 바뀌지 않고 글자로 보이게 함 */}
+      <span aria-hidden="true" className="mr-2">{'\u2733\uFE0E'}</span>
+      {children}
+    </a>
+  )
+}
+
+/**
  * 카카오톡 버튼 — 카카오 노랑 + 검정 K 마크 + 검정 굵은 글씨.
  * 보조 행동(문의)에 사용.
  *

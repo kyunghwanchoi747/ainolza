@@ -1,10 +1,18 @@
 'use client'
 
 import { useState } from 'react'
-import { PrimaryButtonCard } from '@/components/design-system/buttons'
+import { ClaudeButton } from '@/components/design-system/buttons'
 import type { Agent } from '@/lib/agents'
 
 const ALL = '전체'
+
+// 카드 입체감. 이동 효과는 motion-safe 로만 걸어 '움직임 줄이기' 설정 시 꺼진다.
+const CARD =
+  'flex flex-col rounded-2xl border border-line bg-white p-6 break-keep shadow-[0_1px_2px_rgba(16,24,40,0.04),0_4px_12px_rgba(16,24,40,0.06)] transition-[translate,box-shadow,border-color] duration-200 ease-out'
+const CARD_LIVE =
+  'motion-safe:hover:-translate-y-1 hover:border-[rgba(217,119,87,0.45)] hover:shadow-[0_2px_4px_rgba(16,24,40,0.06),0_14px_32px_rgba(16,24,40,0.12)]'
+const CARD_SOON =
+  'motion-safe:hover:-translate-y-0.5 hover:shadow-[0_2px_4px_rgba(16,24,40,0.05),0_6px_16px_rgba(16,24,40,0.09)]'
 
 export function AgentList({ agents }: { agents: Agent[] }) {
   const [category, setCategory] = useState(ALL)
@@ -33,7 +41,7 @@ export function AgentList({ agents }: { agents: Agent[] }) {
 
       <ul className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {list.map((a) => (
-          <li key={a.id} className="flex flex-col rounded-2xl border border-line bg-white p-6 break-keep">
+          <li key={a.id} className={`${CARD} ${a.status === 'live' ? CARD_LIVE : CARD_SOON}`}>
             <div className="flex flex-wrap items-center gap-2 text-[13px] font-semibold">
               <span className="rounded-md bg-brand-light px-2 py-1 text-brand-dark">{a.price}</span>
               <span className={`rounded-md border border-line px-2 py-1 ${a.status === 'live' ? 'text-ink' : 'text-sub'}`}>
@@ -52,7 +60,7 @@ export function AgentList({ agents }: { agents: Agent[] }) {
             <div className="mt-auto">
               {a.status === 'live' ? (
                 <>
-                  {a.install && <PrimaryButtonCard href={a.install}>내 Claude에 연결하기</PrimaryButtonCard>}
+                  {a.install && <ClaudeButton href={a.install}>내 Claude에 연결하기</ClaudeButton>}
                   {a.url && (
                     <a href={a.url} className="mt-3 block text-center text-[14px] text-sub underline underline-offset-4 hover:text-ink">
                       자세히 보기 · 연결이 안 될 때

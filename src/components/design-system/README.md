@@ -32,6 +32,8 @@ import { PrimaryButtonCard, KakaoButton, OutlineButton } from '@/components/desi
 </OutlineButton>
 ```
 
+`<ClaudeButton href="...">` — 주황(#D97757) 배경의 Claude 연결 버튼. 항상 새 창. /agents 전용 색이라 다른 용도로는 쓰지 말 것.
+
 ## 추가 후보 (시안 들어오면 추출)
 
 - `<EyebrowLabel>` — 카테고리 캡스 라벨 (brand색 + 트래킹)
