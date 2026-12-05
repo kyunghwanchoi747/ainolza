@@ -9,6 +9,7 @@ const navItems = [
     { href: '/store', label: '강의/책' },
     { href: '/labs', label: 'AI실험실' },
     { href: '/tools', label: '도구' },
+    { href: '/agents', label: 'AI 비서' },
     { href: '/contact', label: '문의' },
 ];
 

@@ -11,6 +11,7 @@ const paths: Array<Omit<MetadataRoute.Sitemap[number], 'url' | 'lastModified'> &
   { path: '/', changeFrequency: 'weekly', priority: 1 },
   { path: '/programs', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/programs/vibe-coding', changeFrequency: 'weekly', priority: 0.8 },
+  { path: '/agents', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/labs', changeFrequency: 'weekly', priority: 0.8 },
   { path: '/labs/ikigai', changeFrequency: 'monthly', priority: 0.6 },
   { path: '/community', changeFrequency: 'daily', priority: 0.7 },

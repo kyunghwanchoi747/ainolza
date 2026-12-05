@@ -40,6 +40,7 @@ export function V3Header() {
             <Link href="/store">콘텐츠</Link>
             <Link href="/labs">AI실험실</Link>
             <Link href="/tools">도구</Link>
+            <Link href="/agents">AI 비서</Link>
             <Link href="/contact">문의</Link>
           </nav>
           <div className="headerRight">
