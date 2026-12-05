@@ -17,16 +17,19 @@ export type Agent = {
   price: string
   status: 'live' | 'soon'
   url: string
+  /** 이름·주소가 채워진 Claude 연결 창 주소 */
+  install: string
 }
 
 let cache: { at: number; agents: Agent[] } | null = null
 
 const str = (v: unknown) => (typeof v === 'string' ? v : '')
+const httpsOnly = (v: unknown) => (str(v).startsWith('https://') ? str(v) : '')
 
 function toAgent(raw: any): Agent | null {
   if (!raw || !str(raw.id) || !str(raw.name)) return null
-  const url = str(raw.url)
-  const safeUrl = url.startsWith('https://') ? url : ''
+  const url = httpsOnly(raw.url)
+  const install = httpsOnly(raw.install)
   return {
     id: str(raw.id),
     name: str(raw.name),
@@ -36,8 +39,9 @@ function toAgent(raw: any): Agent | null {
     category: str(raw.category),
     price: str(raw.price),
     // 이동할 주소가 없으면 설치 버튼을 만들 수 없으므로 '준비 중'으로 처리
-    status: raw.status === 'live' && safeUrl ? 'live' : 'soon',
-    url: safeUrl,
+    status: raw.status === 'live' && (install || url) ? 'live' : 'soon',
+    url,
+    install,
   }
 }
 

@@ -25,9 +25,9 @@ type CommonProps = {
  *  - radius: 2xl (16px)
  *  - shadow: 가까운 + 멀리 이중. hover 시 더 깊어지고 1px 부상.
  */
-export function PrimaryButtonCard({ href, external, sameTab, className = '', children }: CommonProps & { sameTab?: boolean }) {
+export function PrimaryButtonCard({ href, external, className = '', children }: CommonProps) {
   const cls = `block w-full py-5 bg-white text-ink font-extrabold rounded-2xl text-center text-lg md:text-xl tracking-tight cursor-pointer transition-all shadow-[0_2px_8px_rgba(0,0,0,0.06),0_12px_32px_rgba(0,0,0,0.08)] hover:shadow-[0_4px_12px_rgba(0,0,0,0.08),0_16px_40px_rgba(0,0,0,0.12)] hover:-translate-y-[1px] ${className}`.trim()
-  if (!sameTab && (external || /^https?:/.test(href))) {
+  if (external || /^https?:/.test(href)) {
     return (
       <a href={href} target="_blank" rel="noopener noreferrer" className={cls}>
         {children}

@@ -51,9 +51,14 @@ export function AgentList({ agents }: { agents: Agent[] }) {
             <p className="mt-4 mb-5 text-[14px] text-sub">이런 분께: {a.for}</p>
             <div className="mt-auto">
               {a.status === 'live' ? (
-                <PrimaryButtonCard href={a.url} sameTab>
-                  설치하기
-                </PrimaryButtonCard>
+                <>
+                  {a.install && <PrimaryButtonCard href={a.install}>내 Claude에 연결하기</PrimaryButtonCard>}
+                  {a.url && (
+                    <a href={a.url} className="mt-3 block text-center text-[14px] text-sub underline underline-offset-4 hover:text-ink">
+                      자세히 보기 · 연결이 안 될 때
+                    </a>
+                  )}
+                </>
               ) : (
                 <span className="block w-full rounded-2xl bg-line/50 py-5 text-center text-lg md:text-xl font-extrabold text-sub cursor-default">
                   준비 중
@@ -63,6 +68,10 @@ export function AgentList({ agents }: { agents: Agent[] }) {
           </li>
         ))}
       </ul>
+
+      <p className="mt-6 text-[14px] text-sub break-keep">
+        PC나 휴대폰의 인터넷 창(크롬 등)에서 누르세요. 휴대폰 Claude 앱 안에서는 연결 추가가 안 될 수 있습니다.
+      </p>
     </>
   )
 }
